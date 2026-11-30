@@ -128,6 +128,12 @@ perf record -e arm_spe/event_filter=2/ -- ./mybench
 perf report --itrace=i1i
 
 
+spe branch miss
+===============
+perf record -e arm_spe_0/branch_filter=1,event_filter=0x80/u -- ./ghr_2308
+perf annotate --itrace=i1i --stdio main
+
+
 show dram/ddr speed
 ===================
 sudo lshw -short -C memory
